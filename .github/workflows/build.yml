@@ -1,0 +1,22 @@
+name: build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      # Repo ships without a wrapper until you commit one; fall back to the runner's Gradle.
+      - name: Build
+        run: |
+          if [ -f gradlew ]; then chmod +x gradlew && ./gradlew build; else gradle build; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: telly-jars
+          path: build/libs/*.jar
