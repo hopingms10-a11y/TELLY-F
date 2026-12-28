@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "telly",
+  "version": "${version}",
+  "name": "Telly",
+  "description": "Telly bridging with step-limited, packet-level (silent) rotation.",
+  "authors": ["Wrench"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.wrench.telly.TellyMod"] },
+  "mixins": ["telly.mixins.json"],
+  "depends": {
+    "fabricloader": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

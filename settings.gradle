@@ -1,0 +1,16 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.fabricmc.net/' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+rootProject.name = 'telly'
+
+// Fail early and readably: build.gradle's plugins{} block resolves before any check inside it can run.
+['loom_version', 'loader_version', 'fabric_version'].each { key ->
+    def v = providers.gradleProperty(key).orNull
+    if (v == null || v == 'UNSET') {
+        throw new GradleException("gradle.properties: '${key}' is UNSET. Fill it from https://fabricmc.net/develop/template/ for 1.21.11.")
+    }
+}
